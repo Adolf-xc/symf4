@@ -1,0 +1,9 @@
+# Защита форм от CSRF-атак.
+# Токен формы хранится в сессии, поэтому браузер и сессия должны быть включены.
+framework:
+    form:
+        csrf_protection:
+            token_id: submit
+
+    csrf_protection:
+        enabled: true

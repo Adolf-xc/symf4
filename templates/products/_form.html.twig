@@ -1,0 +1,52 @@
+{#
+    Форма добавления товара (вариант 4): сначала склад, затем карточка товара.
+#}
+{{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+
+    {# Общие ошибки формы (например, ошибка CSRF-токена) #}
+    {% if form.vars.errors|length > 0 %}
+        <div class="form-errors global">{{ form_errors(form) }}</div>
+    {% endif %}
+
+    <div class="form-row">
+        {{ form_label(form.warehouse) }}
+        {{ form_widget(form.warehouse) }}
+        {{ form_errors(form.warehouse) }}
+        {{ form_help(form.warehouse) }}
+    </div>
+
+    <div class="form-row">
+        {{ form_label(form.name) }}
+        {{ form_widget(form.name) }}
+        {{ form_errors(form.name) }}
+        {{ form_help(form.name) }}
+    </div>
+
+    <div class="form-grid">
+        <div class="form-row">
+            {{ form_label(form.price) }}
+            {{ form_widget(form.price) }}
+            {{ form_errors(form.price) }}
+            {{ form_help(form.price) }}
+        </div>
+        <div class="form-row">
+            {{ form_label(form.weight) }}
+            {{ form_widget(form.weight) }}
+            {{ form_errors(form.weight) }}
+            {{ form_help(form.weight) }}
+        </div>
+    </div>
+
+    <div class="form-row">
+        {{ form_label(form.description) }}
+        {{ form_widget(form.description) }}
+        {{ form_errors(form.description) }}
+        {{ form_help(form.description) }}
+    </div>
+
+    <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ submit_label }}</button>
+        <a class="btn btn-secondary" href="{{ cancel_path }}">Отмена</a>
+    </div>
+
+{{ form_end(form) }}

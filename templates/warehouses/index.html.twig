@@ -1,0 +1,75 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Склады — 4{% endblock %}
+
+{% block body %}
+    <div class="page-header">
+        <div>
+            <h1>Склады</h1>
+            <p class="page-subtitle">Таблица складов: адрес и количество товаров, которые на них хранятся.</p>
+        </div>
+        <div class="page-actions">
+            <a class="btn btn-primary" href="{{ path('app_warehouse_new') }}">
+                <span class="btn-icon" aria-hidden="true">＋</span> Добавить склад
+            </a>
+        </div>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-chip">
+            <span class="stat-label">Всего складов</span>
+            <strong class="stat-value">{{ warehouses|length }}</strong>
+        </div>
+        <div class="stat-chip">
+            <span class="stat-label">Товаров на всех складах</span>
+            <strong class="stat-value">
+                {% set totalProducts = 0 %}
+                {% for row in warehouses %}{% set totalProducts = totalProducts + row.productCount %}{% endfor %}
+                {{ totalProducts }}
+            </strong>
+        </div>
+    </div>
+
+    {% if warehouses %}
+        <div class="table-wrap">
+            <table class="data-table warehouses-table">
+                <thead>
+                <tr>
+                    <th>Склад</th>
+                    <th>Адрес</th>
+                    <th class="num">Товаров</th>
+                    <th class="num">Действие</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for row in warehouses %}
+                    <tr>
+                        <td>
+                            <div class="warehouse-cell">
+                                <span class="warehouse-icon" aria-hidden="true">🏬</span>
+                                <strong class="warehouse-name">{{ row.warehouse.name }}</strong>
+                            </div>
+                        </td>
+                        <td class="muted warehouse-address">{{ row.warehouse.address }}</td>
+                        <td class="num">
+                            <span class="count-badge">{{ row.productCount }}</span>
+                        </td>
+                        <td class="num">
+                            <a class="btn btn-primary btn-sm" href="{{ path('app_product_new', {warehouse: row.warehouse.id}) }}">
+                                <span class="btn-icon" aria-hidden="true">＋</span> Добавить товар
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon" aria-hidden="true">🏬</div>
+            <h2>Складов пока нет</h2>
+            <p>Создайте первый склад, чтобы добавлять на него товары.</p>
+            <a class="btn btn-primary" href="{{ path('app_warehouse_new') }}">Добавить склад</a>
+        </div>
+    {% endif %}
+{% endblock %}

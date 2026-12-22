@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Добавление товара — 4{% endblock %}
+
+{% block body %}
+    <div class="breadcrumbs">
+        <a href="{{ path('app_product_index') }}">← Все товары</a>
+        <span class="breadcrumbs-sep">/</span>
+        <a href="{{ path('app_warehouse_index') }}">Склады</a>
+    </div>
+
+    <div class="page-header">
+        <div>
+            <h1>Добавить товар на склад</h1>
+            <p class="page-subtitle">Выберите склад, затем заполните данные товара. Склад можно изменить в любой момент до сохранения.</p>
+        </div>
+    </div>
+
+    {% if not hasWarehouses %}
+        <div class="notice" role="status">
+            <span aria-hidden="true">⚠</span>
+            <span>Сначала создайте хотя бы один склад. <a href="{{ path('app_warehouse_new') }}">Добавить склад</a>.</span>
+        </div>
+    {% endif %}
+
+    {% if preselectedWarehouse %}
+        <div class="notice notice-info" role="status">
+            <span aria-hidden="true">🏬</span>
+            <span>Выбран склад «{{ preselectedWarehouse.name }}» ({{ preselectedWarehouse.address }}).</span>
+        </div>
+    {% endif %}
+
+    <div class="form-card">
+        {% include 'products/_form.html.twig' with {
+            'form': form,
+            'submit_label': 'Добавить товар',
+            'cancel_path': path('app_product_index'),
+        } %}
+    </div>
+{% endblock %}

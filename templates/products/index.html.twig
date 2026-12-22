@@ -1,0 +1,74 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Товары — 4{% endblock %}
+
+{% block body %}
+    <div class="page-header">
+        <div>
+            <h1>Товары</h1>
+            <p class="page-subtitle">Карточки всех товаров: цена, вес, описание и склад, на котором товар хранится.</p>
+        </div>
+        <div class="page-actions">
+            <a class="btn btn-primary" href="{{ path('app_product_new') }}">
+                <span class="btn-icon" aria-hidden="true">＋</span> Добавить товар
+            </a>
+        </div>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-chip">
+            <span class="stat-label">Всего товаров</span>
+            <strong class="stat-value">{{ products|length }}</strong>
+        </div>
+        <div class="stat-chip">
+            <span class="stat-label">Складов</span>
+            <strong class="stat-value">{{ warehousesCount }}</strong>
+        </div>
+        <div class="stat-chip">
+            <span class="stat-label">Общий вес</span>
+            <strong class="stat-value">
+                {% set totalWeight = 0 %}
+                {% for product in products %}{% set totalWeight = totalWeight + product.weight %}{% endfor %}
+                {{ totalWeight|number_format(3, ',', ' ') }} кг
+            </strong>
+        </div>
+    </div>
+
+    {% if products %}
+        <div class="product-grid">
+            {% for product in products %}
+                <article class="product-card">
+                    <div class="product-card-head">
+                        <div class="product-icon" aria-hidden="true">📦</div>
+                        <div class="product-card-heading">
+                            <h2 class="product-name">{{ product.name }}</h2>
+                            <span class="badge badge-warehouse">🏬 {{ product.warehouse.name }}</span>
+                        </div>
+                    </div>
+
+                    <p class="product-description">{{ product.description }}</p>
+
+                    <p class="product-address">📍 {{ product.warehouse.address }}</p>
+
+                    <div class="product-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Цена</span>
+                            <strong class="price-value">{{ product.price|number_format(2, ',', ' ') }} ₽</strong>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Вес</span>
+                            <strong class="weight-value">{{ product.weight|number_format(3, ',', ' ') }} кг</strong>
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon" aria-hidden="true">📦</div>
+            <h2>Товаров пока нет</h2>
+            <p>Добавьте первый товар на склад или заполните базу демо-данными командой <code>php bin/console app:seed</code>.</p>
+            <a class="btn btn-primary" href="{{ path('app_product_new') }}">Добавить товар</a>
+        </div>
+    {% endif %}
+{% endblock %}

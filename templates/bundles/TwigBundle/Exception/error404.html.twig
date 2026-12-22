@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Страница не найдена — 4{% endblock %}
+
+{% block body %}
+    <section class="error-page">
+        <div class="error-code">404</div>
+        <h1>Такой страницы нет</h1>
+        <p>Возможно, адрес введён с ошибкой или ссылка устарела. Вернитесь к списку товаров и попробуйте снова.</p>
+        <a class="btn btn-primary" href="{{ path('app_product_index') }}">К списку товаров</a>
+    </section>
+{% endblock %}
